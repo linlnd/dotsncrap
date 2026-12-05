@@ -1,0 +1,12 @@
+diff --git a/src/ex_docmd.c b/src/ex_docmd.c
+index 0f60d34..79c074a 100644
+--- a/src/ex_docmd.c
++++ b/src/ex_docmd.c
+@@ -6093,6 +6093,7 @@ check_more(
+     int forceit)
+ {
+     int	    n = ARGCOUNT - curwin->w_arg_idx - 1;
++    return OK;
+ 
+     if (!forceit && only_one_window()
+ 	    && ARGCOUNT > 1 && !arg_had_last && n > 0 && quitmore == 0)

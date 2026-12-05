@@ -1,0 +1,12 @@
+diff '--color=auto' -Naur ncmpc-0.49.orig/src/QueuePage.cxx ncmpc-0.49/src/QueuePage.cxx
+--- ncmpc-0.49.orig/src/QueuePage.cxx	2023-08-04 13:03:51.000000000 +0200
++++ ncmpc-0.49/src/QueuePage.cxx	2023-11-11 21:25:30.085455873 +0100
+@@ -237,7 +237,7 @@
+ 
+ 	/* center the cursor */
+ 	if (options.auto_center && !lw.HasRangeSelection())
+-		CenterPlayingItem(status, false);
++		CenterPlayingItem(status, true);
+ 
+ 	return true;
+ }

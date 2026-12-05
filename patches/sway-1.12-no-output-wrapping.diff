@@ -1,0 +1,26 @@
+diff --git a/sway/commands/focus.c b/sway/commands/focus.c
+index facd82d..d3d5f91 100644
+--- a/sway/commands/focus.c
++++ b/sway/commands/focus.c
+@@ -315,7 +315,7 @@ static struct cmd_results *focus_output(struct sway_seat *seat,
+ 		}
+ 		output = output_get_in_direction(ws->output, direction);
+ 
+-		if (!output) {
++		if (0 && !output) {
+ 			int center_lx = ws->output->lx + ws->output->width / 2;
+ 			int center_ly = ws->output->ly + ws->output->height / 2;
+ 			struct wlr_output *target = wlr_output_layout_farthest_output(
+diff --git a/sway/commands/move.c b/sway/commands/move.c
+index 43fce0d..9ac9c3d 100644
+--- a/sway/commands/move.c
++++ b/sway/commands/move.c
+@@ -62,7 +62,7 @@ static struct sway_output *output_in_direction(const char *direction_string,
+ 				root->output_layout, direction, reference->wlr_output,
+ 				ref_lx, ref_ly);
+ 
+-		if (!target) {
++		if (0 && !target) {
+ 			target = wlr_output_layout_farthest_output(
+ 					root->output_layout, opposite_direction(direction),
+ 					reference->wlr_output, ref_lx, ref_ly);

@@ -1,0 +1,60 @@
+diff --git a/zathura/database-sqlite.c b/zathura/database-sqlite.c
+index 056b150..c0b2c1a 100644
+--- a/zathura/database-sqlite.c
++++ b/zathura/database-sqlite.c
+@@ -715,7 +715,7 @@ static girara_list_t* sqlite_load_quickmarks(zathura_database_t* db, const char*
+ 
+ static bool sqlite_set_fileinfo(zathura_database_t* db, const char* file, const uint8_t* hash,
+                                 zathura_fileinfo_t* file_info) {
+-  g_return_val_if_fail(hash != NULL, false);
++  g_return_val_if_fail(hash == NULL, false);
+ 
+   ZathuraSQLDatabase* sqldb       = ZATHURA_SQLDATABASE(db);
+   ZathuraSQLDatabasePrivate* priv = zathura_sqldatabase_get_instance_private(sqldb);
+@@ -739,7 +739,7 @@ static bool sqlite_set_fileinfo(zathura_database_t* db, const char* file, const
+       sqlite3_bind_double(stmt, 8, file_info->position_x) != SQLITE_OK ||
+       sqlite3_bind_double(stmt, 9, file_info->position_y) != SQLITE_OK ||
+       sqlite3_bind_int(stmt, 10, file_info->page_right_to_left) != SQLITE_OK ||
+-      sqlite3_bind_blob(stmt, 11, hash, DOCUMENT_DIGEST_SIZE, SQLITE_STATIC) != SQLITE_OK) {
++      0 != SQLITE_OK) {
+     girara_error("Failed to bind arguments.");
+     return false;
+   }
+@@ -749,22 +749,21 @@ static bool sqlite_set_fileinfo(zathura_database_t* db, const char* file, const
+ 
+ static bool sqlite_get_fileinfo(zathura_database_t* db, const char* file, const uint8_t* hash,
+                                 zathura_fileinfo_t* file_info) {
+-  g_return_val_if_fail(hash != NULL, false);
++  g_return_val_if_fail(hash == NULL, false);
+ 
+   ZathuraSQLDatabase* sqldb       = ZATHURA_SQLDATABASE(db);
+   ZathuraSQLDatabasePrivate* priv = zathura_sqldatabase_get_instance_private(sqldb);
+ 
+   static const char SQL_FILEINFO_GET[] =
+       "SELECT page, offset, zoom, rotation, pages_per_row, first_page_column, position_x, position_y, "
+-      "page_right_to_left FROM fileinfo WHERE file = ? OR hash = ? ORDER BY time DESC LIMIT 1;";
++      "page_right_to_left FROM fileinfo WHERE file = ? ORDER BY time DESC LIMIT 1;";
+ 
+   g_autoptr(sqlite3_stmt) stmt = prepare_statement(priv->session, SQL_FILEINFO_GET);
+   if (stmt == NULL) {
+     return false;
+   }
+ 
+-  if (sqlite3_bind_text(stmt, 1, file, -1, SQLITE_STATIC) != SQLITE_OK ||
+-      sqlite3_bind_blob(stmt, 2, hash, DOCUMENT_DIGEST_SIZE, SQLITE_STATIC) != SQLITE_OK) {
++  if (sqlite3_bind_text(stmt, 1, file, -1, SQLITE_STATIC) != SQLITE_OK) {
+     girara_error("Failed to bind arguments.");
+     return false;
+   }
+diff --git a/zathura/document.c b/zathura/document.c
+index 9c6b423..18a8284 100644
+--- a/zathura/document.c
++++ b/zathura/document.c
+@@ -219,6 +219,7 @@ const char* zathura_document_get_path(zathura_document_t* document) {
+ }
+ 
+ const uint8_t* zathura_document_get_hash(zathura_document_t* document) {
++  return NULL;
+   if (document == NULL) {
+     return NULL;
+   }

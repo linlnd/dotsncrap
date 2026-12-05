@@ -1,0 +1,20 @@
+diff --git a/src/commands.c b/src/commands.c
+index ff453ac7..ff375b39 100644
+--- a/src/commands.c
++++ b/src/commands.c
+@@ -1187,8 +1187,13 @@ void cmd_floating(I3_CMD, const char *floating_mode) {
+     TAILQ_FOREACH (current, &owindows, owindows) {
+         DLOG("matching: %p / %s\n", current->con, current->con->name);
+         if (strcmp(floating_mode, "toggle") == 0) {
+-            DLOG("should toggle mode\n");
+-            toggle_floating_mode(current->con, false);
++            if (current->con->fullscreen_mode != CF_NONE) {
++                DLOG("should disable fullscreen\n");
++                con_disable_fullscreen(current->con);
++            } else {
++                DLOG("should toggle mode\n");
++                toggle_floating_mode(current->con, false);
++            }
+         } else {
+             DLOG("should switch mode to %s\n", floating_mode);
+             if (strcmp(floating_mode, "enable") == 0) {

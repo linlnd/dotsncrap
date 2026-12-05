@@ -1,0 +1,63 @@
+diff --git a/include/mango/dispatch/bind.h b/include/mango/dispatch/bind.h
+index 9366193c..4c7da1d9 100644
+--- a/include/mango/dispatch/bind.h
++++ b/include/mango/dispatch/bind.h
+@@ -51,6 +51,7 @@ int32_t toggle_jump(const Arg *arg);
+ int32_t set_proportion(const Arg *arg);
+ int32_t switch_proportion_preset(const Arg *arg);
+ int32_t zoom(const Arg *arg);
++int32_t panscroller(const Arg *arg);
+ int32_t tag_silent(const Arg *arg);
+ int32_t tag_to_left(const Arg *arg);
+ int32_t tag_to_right(const Arg *arg);
+diff --git a/src/config/binding_parse.c b/src/config/binding_parse.c
+index 10dd8647..db52940c 100644
+--- a/src/config/binding_parse.c
++++ b/src/config/binding_parse.c
+@@ -540,6 +540,9 @@ FuncType parse_func_name(char *func_name, Arg *arg, char *arg_value,
+ 	} else if (strcmp(func_name, "setmfact") == 0) {
+ 		func = set_master_factor;
+ 		(*arg).f = atof(arg_value);
++	} else if (strcmp(func_name, "panscroller") == 0) {
++		func = panscroller;
++		(*arg).i = atoi(arg_value);
+ 	} else if (strcmp(func_name, "zoom") == 0) {
+ 		func = zoom;
+ 	} else if (strcmp(func_name, "exchange_client") == 0) {
+diff --git a/src/dispatch/bind.c b/src/dispatch/bind.c
+index fd6ea9d8..300914a6 100644
+--- a/src/dispatch/bind.c
++++ b/src/dispatch/bind.c
+@@ -2282,6 +2282,32 @@ int32_t combo_view(const Arg *arg) {
+ 	return 0;
+ }
+ 
++int32_t panscroller(const Arg *arg) {
++	if (!is_scroller_layout(server.selected_monitor))
++		return 0;
++
++	Client *c =
++		arg->tc
++			? arg->tc
++			: (server.selected_monitor ? server.selected_monitor->sel : NULL);
++
++
++	Client *stack_head = scroll_get_stack_head_client(c);
++	if (server.selected_monitor->pertag
++			->ltidxs[get_mon_curtag(server.selected_monitor)]
++			->id == SCROLLER) {
++		stack_head->geom.x += arg->i;
++		printf("XX %+d %d %d\n", arg->i, stack_head->geom.x, server.selected_monitor->w.x);
++	} else {
++		stack_head->geom.y += arg->i;
++			server.selected_monitor->w.y +
++			(server.selected_monitor->w.height - stack_head->geom.height) / 2;
++	}
++	arrange(server.selected_monitor, false, false);
++	return 0;
++	return 0;
++}
++
+ int32_t zoom(const Arg *arg) {
+ 	Client *c = NULL,
+ 		   *sel = arg->tc ? arg->tc : client_focus_top(server.selected_monitor);

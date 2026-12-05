@@ -1,0 +1,12 @@
+diff --git a/src/qpwgraph_main.cpp b/src/qpwgraph_main.cpp
+index 3c637c3..509b50f 100644
+--- a/src/qpwgraph_main.cpp
++++ b/src/qpwgraph_main.cpp
+@@ -1564,6 +1564,7 @@ QString qpwgraph_main::patchbayFileFilter (void) const
+ // Whether we can close/quit current patchbay.
+ bool qpwgraph_main::patchbayQueryClose (void)
+ {
++	return true;
+ 	bool ret = true;
+ 	const qpwgraph_patchbay *patchbay
+ 		= m_ui.graphCanvas->patchbay();

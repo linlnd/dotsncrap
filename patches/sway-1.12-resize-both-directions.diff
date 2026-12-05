@@ -1,0 +1,52 @@
+diff --git a/sway/commands/resize.c b/sway/commands/resize.c
+index 3530ee5..9d0ef73 100644
+--- a/sway/commands/resize.c
++++ b/sway/commands/resize.c
+@@ -42,12 +42,16 @@ static bool is_horizontal(uint32_t axis) {
+ 	return axis & (WLR_EDGE_LEFT | WLR_EDGE_RIGHT);
+ }
+ 
+-struct sway_container *container_find_resize_parent(struct sway_container *con,
+-		uint32_t axis) {
++static struct sway_container *_container_find_resize_parent(
++		struct sway_container *con,
++		uint32_t axis,
++		bool all_directions) {
+ 	enum sway_container_layout parallel_layout =
+ 		is_horizontal(axis) ? L_HORIZ : L_VERT;
+ 	bool allow_first = axis != WLR_EDGE_TOP && axis != WLR_EDGE_LEFT;
+ 	bool allow_last = axis != WLR_EDGE_RIGHT && axis != WLR_EDGE_BOTTOM;
++	if (all_directions)
++		allow_first = allow_last = true;
+ 
+ 	while (con) {
+ 		list_t *siblings = container_get_siblings(con);
+@@ -63,13 +67,26 @@ struct sway_container *container_find_resize_parent(struct sway_container *con,
+ 	return NULL;
+ }
+ 
++struct sway_container *container_find_resize_parent(struct sway_container *con,
++		uint32_t axis) {
++	return _container_find_resize_parent(con, axis, false);
++}
++
+ void container_resize_tiled(struct sway_container *con,
+ 		uint32_t axis, int amount) {
+ 	if (!con) {
+ 		return;
+ 	}
+-
+-	con = container_find_resize_parent(con, axis);
++    const struct sway_container *_con = _container_find_resize_parent(con, axis, false);
++	con = _container_find_resize_parent(con, axis, true);
++	if (con != _con) {
++		switch (axis) {
++		case WLR_EDGE_RIGHT:   axis = WLR_EDGE_LEFT;   break;
++		case WLR_EDGE_LEFT:    axis = WLR_EDGE_RIGHT;  break;
++		case WLR_EDGE_TOP:     axis = WLR_EDGE_BOTTOM; break;
++		case WLR_EDGE_BOTTOM:  axis = WLR_EDGE_TOP;    break;
++		}
++	}
+ 	if (!con) {
+ 		// Can't resize in this direction
+ 		return;

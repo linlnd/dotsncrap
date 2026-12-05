@@ -1,0 +1,15 @@
+diff --git a/zathura/zathura.c b/zathura/zathura.c
+index de7ff31..d739fe4 100644
+--- a/zathura/zathura.c
++++ b/zathura/zathura.c
+@@ -724,6 +724,10 @@ static gboolean document_info_open(gpointer data) {
+       g_autofree char* tmp_path = *document_info->path == '~' ? girara_fix_path(document_info->path) : NULL;
+       g_autoptr(GFile) gf       = g_file_new_for_commandline_arg(tmp_path != NULL ? tmp_path : document_info->path);
+ 
++      const char *tmptmp = tmp_path ? tmp_path : document_info->path;
++if (access(tmptmp, R_OK) == 0) {
++	file = strdup(tmptmp);
++} else
+       if (g_file_is_native(gf)) {
+         /* file was given as a native path */
+         file = g_file_get_path(gf);

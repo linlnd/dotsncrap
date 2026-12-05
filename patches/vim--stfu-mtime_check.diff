@@ -1,0 +1,11 @@
+diff -Naur vim-8.1.2127.orig/src/bufwrite.c vim-8.1.2127/src/bufwrite.c
+--- vim-8.1.2127.orig/src/bufwrite.c	2019-10-09 22:53:08.000000000 +0200
++++ vim-8.1.2127/src/bufwrite.c	2019-10-10 09:37:13.347210557 +0200
+@@ -523,6 +523,7 @@
+     static int
+ check_mtime(buf_T *buf, stat_T *st)
+ {
++    return OK;
+     if (buf->b_mtime_read != 0
+ 	    && time_differs((long)st->st_mtime, buf->b_mtime_read))
+     {

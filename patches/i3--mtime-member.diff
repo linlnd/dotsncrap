@@ -1,0 +1,38 @@
+diff --git a/include/data.h b/include/data.h
+index 5eade9d1..b4397070 100644
+--- a/include/data.h
++++ b/include/data.h
+@@ -805,4 +805,6 @@ struct Con {
+ 
+     /* The colormap for this con if a custom one is used. */
+     xcb_colormap_t colormap;
++
++    time_t ftime;
+ };
+diff --git a/src/con.c b/src/con.c
+index abcc4fba..12b2882e 100644
+--- a/src/con.c
++++ b/src/con.c
+@@ -259,6 +259,8 @@ void con_focus(Con *con) {
+         con_focus(con->parent);
+     }
+ 
++    if (con_is_leaf(con)) con->ftime = time(NULL);
++
+     focused = con;
+     /* We can't blindly reset non-leaf containers since they might have
+      * other urgent children. Therefore we only reset leafs and propagate
+diff --git a/src/ipc.c b/src/ipc.c
+index 03e3945c..1952a448 100644
+--- a/src/ipc.c
++++ b/src/ipc.c
+@@ -640,6 +640,9 @@ void dump_node(yajl_gen gen, struct Con *con, bool inplace_restart) {
+     }
+     y(array_close);
+ 
++    ystr("ftime");
++    y(integer, con->ftime);
++
+     ystr("fullscreen_mode");
+     y(integer, con->fullscreen_mode);
+ 

@@ -1,0 +1,29 @@
+diff --git a/cliphist.go b/cliphist.go
+index 88f2044..87ab738 100644
+--- a/cliphist.go
++++ b/cliphist.go
+@@ -651,15 +651,15 @@ func compactDB(path string) error {
+ }
+ 
+ func preview(data []byte, metadata *entryMetadata, width uint) string {
+-	img := metadata.Image
+-	if img.Format != "" {
+-		return fmt.Sprintf("[[ binary data %s %s %dx%d ]]",
+-			sizeStr(len(data)), img.Format, img.Width, img.Height)
+-	}
+-	prev := string(data)
+-	prev = strings.TrimSpace(prev)
+-	prev = strings.Join(strings.Fields(prev), " ")
+-	return trunc(prev, int(width), "…")
++        img := metadata.Image
++        if img.Format != "" {
++                return fmt.Sprintf("[[ binary data %s %s %dx%d ]]",
++                        sizeStr(len(data)), img.Format, img.Width, img.Height)
++        }
++        prev := strings.TrimSpace(string(data))
++        lines := strings.Count(prev, "\n") + 1 // N newlines separate N+1 lines
++        prev = strings.Join(strings.Fields(prev), " ")
++        return trunc(fmt.Sprintf("[%d] %s", lines, prev), int(width), "…")
+ }
+ 
+ func decodeImageMetadata(data []byte) entryImageMetadata {

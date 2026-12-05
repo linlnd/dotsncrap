@@ -1,0 +1,12 @@
+diff --git a/src/fileio.c b/src/fileio.c
+index 701521a41..9afd774ca 100644
+--- a/src/fileio.c
++++ b/src/fileio.c
+@@ -3921,6 +3921,7 @@ static int already_warned = FALSE;
+ check_timestamps(
+     int		focus)		// called for GUI focus event
+ {
++    return FALSE /* stfu */;
+     buf_T	*buf;
+     int		didit = 0;
+     int		n;

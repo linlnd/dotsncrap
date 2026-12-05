@@ -1,0 +1,22 @@
+diff --git a/src/layout/scrolling.rs b/src/layout/scrolling.rs
+index 17c43ce2..cce236f8 100644
+--- a/src/layout/scrolling.rs
++++ b/src/layout/scrolling.rs
+@@ -4798,7 +4798,7 @@ impl<W: LayoutElement> Column<W> {
+         // In tabbed display mode, fill fixed heights right away.
+         if is_tabbed {
+             // All tiles have the same height, equal to the height of the only fixed tile (if any).
+-            let tabbed_height = heights
++            let tabbed_height = max_tile_height;/*heights
+                 .iter()
+                 .find_map(|h| {
+                     if let WindowHeight::Fixed(h) = h {
+@@ -4807,7 +4807,7 @@ impl<W: LayoutElement> Column<W> {
+                         None
+                     }
+                 })
+-                .unwrap_or(max_tile_height);
++                .unwrap_or(max_tile_height);*/
+ 
+             // We also take min height of all tabs into account.
+             let min_height = min_size

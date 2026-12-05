@@ -1,0 +1,37 @@
+--- origp.c	2026-04-26 03:17:13.564073631 +0200
++++ i3/src/handlers.c	2026-04-26 03:39:36.179385429 +0200
+@@ -20,6 +20,8 @@
+ int xkb_current_group;
+ int shape_base = -1;
+ 
++static struct timespec nofollow_ts;
++
+ /* After mapping/unmapping windows, a notify event is generated. However, we don’t want it,
+    since it’d trigger an infinite loop of switching between the different windows when
+    changing workspaces */
+@@ -173,6 +175,17 @@
+     if (config.disable_focus_follows_mouse) {
+         return;
+     }
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC_RAW, &ts);
++    ts.tv_sec -= nofollow_ts.tv_sec;
++    ts.tv_nsec -= nofollow_ts.tv_nsec;
++    if (ts.tv_nsec < 0) {
++        ts.tv_sec -= 1;
++        ts.tv_nsec += 1000000000;
++    }
++    if (ts.tv_sec == 0 && ts.tv_nsec < 10000000)
++        return;
++
+ 
+     /* if this container is already focused, there is nothing to do. */
+     if (con == focused) {
+@@ -1110,6 +1123,7 @@
+ static void handle_focus_out(xcb_focus_in_event_t *event) {
+     Con *con = con_by_window_id(event->event);
+     const char *window_name, *mode, *detail;
++    clock_gettime(CLOCK_MONOTONIC_RAW, &nofollow_ts);
+ 
+     if (con != NULL) {
+         window_name = con->name;

@@ -1,0 +1,20 @@
+diff --git a/src/adw-style-manager.c b/src/adw-style-manager.c
+index eb832fd..fdb0a5d 100644
+--- a/src/adw-style-manager.c
++++ b/src/adw-style-manager.c
+@@ -114,6 +114,7 @@ typedef enum {
+ static void
+ warn_prefer_dark_theme (AdwStyleManager *self)
+ {
++return;
+   if (self->changing_gtk_settings)
+     return;
+ 
+@@ -326,6 +327,7 @@ update_stylesheet (AdwStyleManager       *self,
+ static gboolean
+ get_is_dark (AdwStyleManager *self)
+ {
++return TRUE;
+   AdwSystemColorScheme system_scheme = adw_settings_get_color_scheme (self->settings);
+ 
+   switch (self->color_scheme) {

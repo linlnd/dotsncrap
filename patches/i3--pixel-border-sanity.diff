@@ -1,0 +1,26 @@
+diff --git a/src/con.c b/src/con.c
+index abcc4fba..b7ba1460 100644
+--- a/src/con.c
++++ b/src/con.c
+@@ -1848,7 +1848,7 @@ static Rect con_border_style_rect_without_title(Con *con) {
+     if (border_style == BS_NONE) {
+         return (Rect){0, 0, 0, 0};
+     }
+-    if (border_style == BS_NORMAL) {
++    if (0 && border_style == BS_NORMAL) {
+         result = (Rect){border_width, 0, -(2 * border_width), -(border_width)};
+     } else {
+         result = (Rect){border_width, border_width, -(2 * border_width), -(2 * border_width)};
+diff --git a/src/x.c b/src/x.c
+index 320c8d5c..62a7d727 100644
+--- a/src/x.c
++++ b/src/x.c
+@@ -442,7 +442,7 @@ static size_t x_get_border_rectangles(Con *con, xcb_rectangle_t rectangles[4]) {
+             };
+         }
+         /* pixel border have an additional line at the top */
+-        if (border_style == BS_PIXEL && !(borders_to_hide & ADJ_UPPER_SCREEN_EDGE)) {
++        if (border_style == BS_PIXEL || !(borders_to_hide & ADJ_UPPER_SCREEN_EDGE)) {
+             rectangles[count++] = (xcb_rectangle_t){
+                 .x = br.x,
+                 .y = 0,

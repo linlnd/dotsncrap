@@ -1,0 +1,19 @@
+diff --git a/sway/commands/floating.c b/sway/commands/floating.c
+index 74f6522..63b5faa 100644
+--- a/sway/commands/floating.c
++++ b/sway/commands/floating.c
+@@ -45,9 +45,12 @@ struct cmd_results *cmd_floating(int argc, char **argv) {
+ 		}
+ 	}
+ 
+-	bool wants_floating =
+-		parse_boolean(argv[0], container_is_floating(container));
++	const bool is_fullscreen = container->pending.fullscreen_mode != FULLSCREEN_NONE;
++	const bool is_non_tiled = is_fullscreen || container_is_floating(container);
++	const bool wants_floating = parse_boolean(argv[0], is_non_tiled);
+ 
++	if (!wants_floating && is_fullscreen)
++		container_set_fullscreen(container, FULLSCREEN_NONE);
+ 	container_set_floating(container, wants_floating);
+ 
+ 	// Floating containers in the scratchpad should be ignored

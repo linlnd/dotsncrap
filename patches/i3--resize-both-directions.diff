@@ -1,0 +1,13 @@
+diff --git a/src/commands.c b/src/commands.c
+index 8cd9cd7e..c5a1f782 100644
+--- a/src/commands.c
++++ b/src/commands.c
+@@ -453,7 +453,7 @@ static bool cmd_resize_tiling_direction(I3_CMD, Con *current, const char *direct
+     Con *first = current;
+     const direction_t search_direction = parse_direction(direction);
+ 
+-    const bool res = resize_find_tiling_participants(&first, &second, search_direction, false);
++    const bool res = resize_find_tiling_participants(&first, &second, search_direction, true);
+     if (!res) {
+         yerror("No second container found in this direction.");
+         return false;

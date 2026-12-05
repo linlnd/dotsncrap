@@ -1,0 +1,39 @@
+diff --git a/include/sway/tree/container.h b/include/sway/tree/container.h
+index d878054..000e137 100644
+--- a/include/sway/tree/container.h
++++ b/include/sway/tree/container.h
+@@ -95,6 +95,8 @@ struct sway_container {
+ 	struct sway_container_state current;
+ 	struct sway_container_state pending;
+ 
++	time_t ftime;
++
+ 	char *title;           // The view's title (unformatted)
+ 	char *formatted_title; // The title displayed in the title bar
+ 	int title_width;
+diff --git a/sway/input/seat.c b/sway/input/seat.c
+index 0434d63..b7349bc 100644
+--- a/sway/input/seat.c
++++ b/sway/input/seat.c
+@@ -197,6 +197,8 @@ static void seat_send_focus(struct sway_node *node, struct sway_seat *seat) {
+ 		}
+ #endif
+ 
++		node->sway_container->ftime = time(NULL);
++
+ 		seat_keyboard_notify_enter(seat, view->surface);
+ 		seat_tablet_pads_set_focus(seat, view->surface);
+ 		sway_input_method_relay_set_focus(&seat->im_relay, view->surface);
+diff --git a/sway/ipc-json.c b/sway/ipc-json.c
+index 3b69ad3..a60c6f9 100644
+--- a/sway/ipc-json.c
++++ b/sway/ipc-json.c
+@@ -737,6 +737,8 @@ static void ipc_json_describe_container(struct sway_container *c, json_object *o
+ 	json_object_object_add(object, "fullscreen_mode",
+ 			json_object_new_int(c->pending.fullscreen_mode));
+ 
++	json_object_object_add(object, "ftime", json_object_new_int64(c->ftime));
++
+ 	// sway doesn't track if window was resized in scratchpad, so we can't use "changed"
+ 	json_object_object_add(object, "scratchpad_state",
+ 			json_object_new_string(!c->scratchpad ? "none" : "fresh"));

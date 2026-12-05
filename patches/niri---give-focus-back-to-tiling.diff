@@ -1,0 +1,12 @@
+diff --git a/src/layout/workspace.rs b/src/layout/workspace.rs
+index 7684144a..0424d1ae 100644
+--- a/src/layout/workspace.rs
++++ b/src/layout/workspace.rs
+@@ -777,6 +777,7 @@ impl<W: LayoutElement> Workspace<W> {
+                 self.floating_is_active = FloatingActive::Yes;
+             }
+         }
++        self.floating_is_active = FloatingActive::No;
+     }
+ 
+     pub fn remove_tile(&mut self, id: &W::Id, transaction: Transaction) -> RemovedTile<W> {
