@@ -111,7 +111,7 @@ index e9e10e88..a26fc24c 100644
 +            idx = i;
 +        }
 +    }
-+    printf("found %d for %.2f\n", idx, pt);
++    //printf("found %d for %.2f\n", idx, pt);
 +    size_t new_idx = idx;
 +    if (direction > 0 && idx < conf->font_sizes_set - 1)
 +        new_idx = idx + 1;
